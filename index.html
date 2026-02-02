@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Shorts Video Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Montserrat:wght@700;800;900&family=Oswald:wght@700&family=Anton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 YouTube Shorts Video Generator</h1>
+        
+        <div class="input-section">
+            <h2>Quotes Input</h2>
+            <textarea id="quotesInput" placeholder="Har line me ek quote daalo...&#10;Example:&#10;Safalta ka raaz mehnat hai&#10;Sapne dekhna zaroori hai&#10;Himmat se kaam lo"></textarea>
+            
+            <div class="settings">
+                <label>
+                    Channel Name:
+                    <input type="text" id="channelName" placeholder="Your Channel Name" maxlength="30">
+                    <small>Aapka channel name (top right corner me dikhega)</small>
+                </label>
+                
+                <label>
+                    Total Video Duration (Hours):
+                    <input type="number" id="totalHours" value="3" min="0.5" max="24" step="0.5">
+                    <small>Kitne hours ka video banana hai - scroll speed automatic calculate hoga</small>
+                </label>
+                
+                <label>
+                    Background Theme:
+                    <select id="bgTheme">
+                        <option value="red">🔥 Red Power (Recommended)</option>
+                        <option value="redgradient">❤️ Red Gradient</option>
+                        <option value="darkred">💪 Dark Red Energy</option>
+                        <option value="image">🕉️ Custom Image</option>
+                    </select>
+                    <small>Eye-catching red backgrounds</small>
+                </label>
+                
+                <label>
+                    Text Font Style:
+                    <select id="fontStyle">
+                        <option value="montserrat">Montserrat (Bold & Modern)</option>
+                        <option value="oswald">Oswald (Strong Impact)</option>
+                        <option value="anton">Anton (Heavy & Powerful)</option>
+                        <option value="poppins">Poppins (Clean & Bold)</option>
+                    </select>
+                    <small>Professional fonts</small>
+                </label>
+                
+                <label>
+                    Background Image URL (Optional):
+                    <input type="text" id="bgImageUrl" placeholder="https://images.unsplash.com/photo-meditation-yoga">
+                    <small>Custom image URL (if "Custom Image" selected)</small>
+                </label>
+            </div>
+            
+            <button id="generateBtn" class="btn-primary">🎥 Video Generate Karo</button>
+        </div>
+        
+        <div class="preview-section" id="previewSection" style="display: none;">
+            <h2>Preview (YouTube Shorts Format - 9:16)</h2>
+            <div class="video-container">
+                <canvas id="videoCanvas"></canvas>
+            </div>
+            
+            <div class="controls">
+                <button id="playBtn" class="btn">▶️ Play</button>
+                <button id="pauseBtn" class="btn">⏸️ Pause</button>
+                <button id="stopBtn" class="btn">⏹️ Stop</button>
+                <button id="downloadBtn" class="btn-success">⬇️ Download Video</button>
+            </div>
+            
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+                <span id="progressText">0%</span>
+            </div>
+            
+            <div class="info">
+                <p>Current Batch: <span id="currentBatch">-</span> / <span id="totalBatches">-</span></p>
+                <p>Total Quotes: <span id="totalQuotes">-</span></p>
+                <p>Total Duration: <span id="totalDuration">-</span></p>
+                <p>Status: <span id="status">Ready</span></p>
+            </div>
+            
+            <div class="tips">
+                <h3>💡 Tips:</h3>
+                <ul>
+                    <li>Channel Name: Apna channel name daalo - top right corner me dikhega</li>
+                    <li>Jitne bhi quotes daloge, wo sab continuously scroll honge</li>
+                    <li>Scroll speed automatically calculate hoga text aur duration ke according</li>
+                    <li>Example: 50 quotes + 3 hours = perfect automatic scrolling</li>
+                    <li>Best for live: 100-200 quotes with 3-5 hours duration</li>
+                    <li>Sirf quotes daalo aur hours select karo - baaki sab automatic!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
